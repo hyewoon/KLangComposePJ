@@ -60,6 +60,10 @@
 #### 검증
 - 임계값을 30초로 조정해 Profiler로 확인: 약 160MB → 128MB
 
+#### 관련 링크 
+- [ML Kit 자원관리 ](https://app.notion.com/p/KLang-17e3551c1b2480efb83ac3e2536cc808)
+
+
 </details>
 
 ### 2. 일회성 요청과 실시간 데이터를 구분한 Coroutines/Flow 적용
