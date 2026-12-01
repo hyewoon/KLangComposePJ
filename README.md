@@ -90,9 +90,9 @@
   - 저장이 성공한 후 마지막으로 학습한 단어가 저장되는지
 
   #### 관련 코드
-- [UseCase](https://github.com/hyewoon/KLangComposePJ/blob/main/domain/src/test/java/com/hye/domain/usecase/LoadStudyWordUseCaseTest.kt)
-- [Repository](링크)
-- [UseCase 테스트](링크)
+- [UseCase](https://github.com/hyewoon/KLangComposePJ/blob/main/domain/src/main/java/com/hye/domain/usecase/LoadStudyWordUseCase.kt)
+- [Repository](https://github.com/hyewoon/KLangComposePJ/blob/main/data/src/main/java/com/hye/data/repository/FireStoreRepositoryImpl.kt)
+- [UseCase 테스트](https://github.com/hyewoon/KLangComposePJ/blob/main/domain/src/test/java/com/hye/domain/usecase/LoadStudyWordUseCaseTest.kt)
 
 </details>
 
