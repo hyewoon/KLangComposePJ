@@ -3,61 +3,47 @@ package com.hye.presentation.manager
 import android.annotation.SuppressLint
 import android.content.Context
 import android.speech.tts.TextToSpeech
+import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class TTSManager @Inject constructor() {
-    private lateinit var tts: TextToSpeech
+class TTSManager @Inject constructor(
+    @ApplicationContext private val context: Context
+) {
+    private var tts: TextToSpeech? = null
     private var isReady = false  // TTS 초기화 완료 상태를 추적
 
 
-    fun initTTS(context: Context, onInitComplete: () -> Unit = {}) {
-        if (::tts.isInitialized) {
+    fun initTTS(onInitComplete: () -> Unit = {}) {
+        if (tts != null) {
             if (isReady) onInitComplete()
             return
         }
         tts = TextToSpeech(context) { status ->
-            isReady = if (status == TextToSpeech.SUCCESS) {
-                    val result = tts.setLanguage(Locale.KOREA)
-                    if (result == TextToSpeech.LANG_MISSING_DATA ||
-                        result == TextToSpeech.LANG_NOT_SUPPORTED
-                    ) {
-                        false
-                    } else {
-                        tts.setPitch(1.0f)
-                        tts.setSpeechRate(0.8f)
-                        onInitComplete()
-                        true
-                    }
-
-            } else {
-                false
+            val result = tts?.setLanguage(Locale.KOREA)
+            isReady = status == TextToSpeech.SUCCESS &&
+                    result != TextToSpeech.LANG_MISSING_DATA &&
+                    result != TextToSpeech.LANG_NOT_SUPPORTED
+            if (isReady) {
+                tts?.setSpeechRate(0.8f)
+                onInitComplete()
             }
         }
     }
 
     fun readText(text: String) {
-        if (!::tts.isInitialized  || !isReady) {
-            return
-        } else {
-            tts.speak(text, TextToSpeech.QUEUE_ADD, null, null)
-        }
+        if (isReady) tts?.speak(text, TextToSpeech.QUEUE_ADD, null, null)
     }
 
-    @SuppressLint("SuspiciousIndentation")
-    fun pause(){
-        if(::tts.isInitialized)
-        tts.stop()
-    }
+    fun pause() { tts?.stop() }
 
-    @SuppressLint("SuspiciousIndentation")
     fun release() {
-        if(::tts.isInitialized)
-            tts.stop()
-            tts.shutdown()
-
-            isReady = false
-        }
+        tts?.stop()
+        tts?.shutdown()
+        tts = null        // 다시 init 가능하도록
+        isReady = false
+    }
 }
+
